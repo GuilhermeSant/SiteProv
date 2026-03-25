@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-darker text-slate-200 antialiased selection:bg-brand-orange selection:text-white;
+  }
+}
+
+@layer utilities {
+  .btn-primary {
+    @apply relative overflow-hidden inline-flex items-center justify-center rounded-lg bg-brand-orange px-8 py-4 font-bold text-white shadow-lg transition-all hover:bg-brand-orangeHover hover:scale-105 active:scale-95;
+  }
+  
+  .btn-success {
+    @apply relative overflow-hidden inline-flex items-center justify-center rounded-lg bg-brand-green px-8 py-4 font-bold text-white shadow-lg shadow-brand-green/20 transition-all hover:bg-brand-greenHover hover:shadow-brand-green/40 hover:scale-105 active:scale-95;
+  }
+
+  /* The shiny sweep effect */
+  .shine-effect::after {
+    content: '';
+    @apply absolute top-0 -left-[100%] h-full w-[50%] skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    animation: shimmer 3s infinite;
+  }
+}
